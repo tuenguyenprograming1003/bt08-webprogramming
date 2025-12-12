@@ -1,0 +1,74 @@
+type Query {
+    productsSortedByPrice: [Product]
+    productsByCategory(categoryId: ID!): [Product]
+    product(id: ID!): Product
+    products: [Product]
+    users: [User]
+    user(id: ID!): User
+    categories: [Category]
+    category(id: ID!): Category
+}
+
+type Mutation {
+    createUser(input: UserInput!): User
+    updateUser(id: ID!, input: UserInput!): User
+    deleteUser(id: ID!): Boolean
+
+    createCategory(input: CategoryInput!): Category
+    updateCategory(id: ID!, input: CategoryInput!): Category
+    deleteCategory(id: ID!): Boolean
+
+    createProduct(input: ProductInput!): Product
+    updateProduct(id: ID!, input: ProductInput!): Product
+    deleteProduct(id: ID!): Boolean
+}
+
+input UserInput {
+    fullname: String!
+    email: String!
+    password: String!
+    phone: String
+    categoryIds: [ID!]
+}
+
+input CategoryInput {
+    name: String!
+    images: String
+    productIds: [ID!]
+}
+
+input ProductInput {
+    title: String!
+    quantity: Int
+    desc: String
+    price: Float!
+    ownerId: ID
+    categoryIds: [ID!]
+}
+
+type User {
+    id: ID!
+    fullname: String
+    email: String
+    phone: String
+    categories: [Category]
+    products: [Product]
+}
+
+type Category {
+    id: ID!
+    name: String
+    images: String
+    products: [Product]
+    users: [User]
+}
+
+type Product {
+    id: ID!
+    title: String
+    quantity: Int
+    desc: String
+    price: Float
+    owner: User
+    categories: [Category]
+}

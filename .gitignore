@@ -1,0 +1,30 @@
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# macOS
+.DS_Store
+
+# logs
+logs/
+*.log
+
+# local environment
+*.env
+
+# OS files
+Thumbs.db
+
+# Node
+node_modules/
+
+# other
+*.orig

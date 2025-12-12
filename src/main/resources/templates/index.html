@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>GraphQL Shop</title>
+    <link rel="stylesheet" type="text/css" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Welcome to the GraphQL Shop</h1>
+    </header>
+    <main>
+        <section>
+            <h2>Products</h2>
+            <div id="products"></div>
+            <script>
+                async function fetchProducts(){
+                    const query = `query { productsSortedByPrice { id title price desc quantity } }`;
+                    const res = await fetch('/graphql', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query })
+                    });
+                    const json = await res.json();
+                    const list = json.data.productsSortedByPrice || [];
+                    const container = document.getElementById('products');
+                    container.innerHTML = '';
+                    list.forEach(p => {
+                        const el = document.createElement('div');
+                        el.innerHTML = `<h3>${p.title}</h3><p>Price: ${p.price}</p><p>${p.desc || ''}</p>`;
+                        container.appendChild(el);
+                    });
+                }
+                document.addEventListener('DOMContentLoaded', fetchProducts);
+            </script>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 GraphQL Shop</p>
+    </footer>
+</body>
+</html>

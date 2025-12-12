@@ -1,0 +1,25 @@
+spring:
+  profiles:
+    active: dev
+
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    platform: h2
+  h2:
+    console:
+      enabled: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+  graphql:
+    path: /graphql
+    graphiql:
+      enabled: true
+
+server:
+  port: 8080
